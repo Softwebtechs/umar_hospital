@@ -1,0 +1,266 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Open+Sans:wght@400;600;700&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  /* Shadcn/UI colors - Light theme only */
+  --color-background: #ffffff;
+  --color-foreground: #1f2937;
+
+  --color-card: #ffffff;
+  --color-card-foreground: #1f2937;
+
+  --color-popover: #ffffff;
+  --color-popover-foreground: #1f2937;
+
+  --color-primary: #2f56b5; /* Brand Blue */
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: #eef3fd; /* Light Blue tint */
+  --color-secondary-foreground: #1f2937;
+
+  --color-muted: #f1f7ec; /* Light Green tint */
+  --color-muted-foreground: #5b6472;
+
+  --color-accent: #5cb832; /* Brand Green */
+  --color-accent-foreground: #ffffff;
+
+  --color-destructive: #e5352a; /* Brand Red */
+  --color-destructive-foreground: #ffffff;
+
+  --color-border: #e2e8f0;
+  --color-input: #e2e8f0;
+  --color-ring: #4066c9;
+
+  /* Chart colors */
+  --color-chart-1: #4066c9;
+  --color-chart-2: #77ce49;
+  --color-chart-3: #fa3c30;
+  --color-chart-4: #2f56b5;
+  --color-chart-5: #5cb832;
+
+  /* ---- Umar Emergency Clinic brand palette (from logo) ---- */
+  --color-brand-blue: #4066c9;
+  --color-brand-blue-dark: #2f56b5;
+  --color-brand-blue-darker: #1e3f92;
+  --color-brand-blue-light: #eef3fd;
+
+  --color-brand-green: #77ce49;
+  --color-brand-green-dark: #5cb832;
+  --color-brand-green-light: #f1f7ec;
+
+  --color-brand-red: #fa3c30;
+  --color-brand-red-dark: #e5352a;
+  --color-brand-red-light: #fdeceb;
+
+  --color-brand-dark-gray: #1f2937;
+  --color-brand-medium-gray: #5b6472;
+
+  /* Typography */
+  --font-sans: "Inter", sans-serif;
+  --font-serif: "Times New Roman", serif;
+  --font-mono: "Courier New", monospace;
+  --font-heading: "Inter", sans-serif;
+  --font-body: "Open Sans", sans-serif;
+
+  /* Shadcn/UI radii and animations */
+  --radius-lg: 0.5rem;
+  --radius-md: calc(0.5rem - 2px);
+  --radius-sm: calc(0.5rem - 4px);
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+}
+
+/*
+  The default border color has changed to `currentColor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-border);
+  }
+}
+
+@layer base {
+  :root {
+    --background: var(--color-background);
+    --foreground: var(--color-foreground);
+    --card: var(--color-card);
+    --card-foreground: var(--color-card-foreground);
+    --popover: var(--color-popover);
+    --popover-foreground: var(--color-popover-foreground);
+    --primary: var(--color-primary);
+    --primary-foreground: var(--color-primary-foreground);
+    --secondary: var(--color-secondary);
+    --secondary-foreground: var(--color-secondary-foreground);
+    --muted: var(--color-muted);
+    --muted-foreground: var(--color-muted-foreground);
+    --accent: var(--color-accent);
+    --accent-foreground: var(--color-accent-foreground);
+    --destructive: var(--color-destructive);
+    --destructive-foreground: var(--color-destructive-foreground);
+    --border: var(--color-border);
+    --input: var(--color-input);
+    --ring: var(--color-ring);
+    --chart-1: var(--color-chart-1);
+    --chart-2: var(--color-chart-2);
+    --chart-3: var(--color-chart-3);
+    --chart-4: var(--color-chart-4);
+    --chart-5: var(--color-chart-5);
+    --radius: var(--radius-lg);
+  }
+
+  html {
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+    /* Never let a page scroll sideways on small screens */
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    color: var(--color-brand-dark-gray);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--color-brand-dark-gray);
+    text-wrap: balance;
+  }
+
+  /* Fluid headings so nothing overflows on small screens */
+  h1 {
+    font-size: clamp(1.875rem, 5vw, 3rem);
+    color: var(--color-brand-blue-dark);
+  }
+
+  h2 {
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+  }
+
+  h3 {
+    font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+  }
+
+  p {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--color-brand-medium-gray);
+  }
+
+  a {
+    color: var(--color-brand-blue);
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  /* Media should never blow out its container */
+  img, svg, video, canvas, iframe {
+    max-width: 100%;
+  }
+
+  .container {
+    width: 100%;
+    margin-right: auto;
+    margin-left: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      max-width: 640px;
+      padding-left: 1.25rem;
+      padding-right: 1.25rem;
+    }
+  }
+  @media (min-width: 768px) {
+    .container {
+      max-width: 768px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container {
+      max-width: 1024px;
+    }
+  }
+  @media (min-width: 1280px) {
+    .container {
+      max-width: 1280px;
+    }
+  }
+  @media (min-width: 1536px) {
+    .container {
+      max-width: 1536px;
+    }
+  }
+}
+
+@layer utilities {
+  /* Brand gradient used for headline accents */
+  .brand-gradient-text {
+    background-image: linear-gradient(
+      90deg,
+      var(--color-brand-blue) 0%,
+      var(--color-brand-green) 50%,
+      var(--color-brand-red) 100%
+    );
+    background-size: 200% auto;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: brand-shimmer 5s linear infinite;
+  }
+
+  @keyframes brand-shimmer {
+    0% {
+      background-position: 0% center;
+    }
+    100% {
+      background-position: 200% center;
+    }
+  }
+
+  /* Horizontally scrollable wrapper for wide content (tables etc.) */
+  .scroll-x {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Hide Next.js error overlay portal */
+nextjs-portal {
+  display: none !important;
+}
