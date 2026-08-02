@@ -43,10 +43,15 @@ Pages:
 | Route | Purpose |
 | --- | --- |
 | `/admin/login` | Staff password login |
-| `/admin` | List of all issued certificates |
+| `/admin` | Certificate log — stats, search, filters, full record table |
 | `/admin/certificates/new` | Form to issue a new certificate |
 | `/admin/certificates/[id]` | QR code + download/print PDF + copy verification link |
 | `/api/certificates/[id]/pdf` | Streams the generated PDF |
+
+The log shows every issued certificate with its serial number, issue date, candidate,
+passport, post/country, exam date, validity (Valid / expiring soon / Expired), examining
+doctor and result. It can be searched by name, passport, country or certificate number and
+filtered by Fit / Unfit / Expired.
 
 ### 3. Public verification page (`/verify/[id]`)
 
@@ -86,6 +91,34 @@ npm run db:push
 
 Local development uses a SQLite file (`local.db`). For production, point `DATABASE_URL` at a
 Turso database and set `DATABASE_AUTH_TOKEN`.
+
+The database currently contains **six demo certificates** so the dashboard can be seen with
+data in it. Wipe them before issuing real certificates:
+
+```bash
+node scripts/clear-certificates.mjs --yes
+```
+
+---
+
+## Clinic details & the ISO badge
+
+Clinic name, address, phone numbers, email and the certificate serial prefix all live in one
+place: `src/lib/clinic.ts`. Change them there and every page plus the PDF updates.
+
+That file also controls the **ISO badge** printed in the certificate header:
+
+```ts
+iso: {
+  enabled: true,          // set to false to remove the badge entirely
+  version: "9001:2015",
+  registrationNo: "",     // optional, printed under the badge
+}
+```
+
+> ⚠️ Only keep `enabled: true` if the clinic genuinely holds this certification. The
+> certificate is used for overseas employment, so an unearned certification mark on it would
+> be a false credential.
 
 ---
 

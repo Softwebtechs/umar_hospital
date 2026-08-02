@@ -8,6 +8,7 @@ import { db } from "@/db";
 import { certificates } from "@/db/schema";
 import AdminHeader from "@/components/admin/admin-header";
 import CopyLinkButton from "@/components/admin/copy-link-button";
+import { certificateSerial } from "@/lib/clinic";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -43,7 +44,10 @@ export default async function CertificateViewPage({ params }: { params: Promise<
         </Link>
 
         <div className="rounded-3xl bg-white p-6 text-center shadow-xl sm:p-8">
-          <h1 className="text-xl font-extrabold text-[#1f2937] sm:text-2xl">{certificate.fullName}</h1>
+          <p className="font-mono text-xs font-semibold text-[#2f56b5]">
+            {certificateSerial(certificate.id, certificate.createdAt)}
+          </p>
+          <h1 className="mt-1 text-xl font-extrabold text-[#1f2937] sm:text-2xl">{certificate.fullName}</h1>
           <p className="mt-1 text-sm text-[#5b6472]">
             {certificate.postAppliedFor} · {certificate.country}
           </p>

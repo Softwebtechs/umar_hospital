@@ -4,6 +4,7 @@ import Link from "next/link";
 import { CheckCircle2, XCircle, ShieldCheck, Phone } from "lucide-react";
 import { db } from "@/db";
 import { certificates } from "@/db/schema";
+import { certificateSerial } from "@/lib/clinic";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -130,6 +131,7 @@ export default async function VerifyPage({ params }: { params: Promise<{ id: str
             </Group>
 
             <Group title="Report">
+              <Row label="Certificate No." value={certificateSerial(certificate.id, certificate.createdAt)} />
               <Row label="Examination Date" value={certificate.examinationDate} />
               <Row label="Expiry Date" value={certificate.expiryDate} />
               <Row label="Examining Doctor" value={certificate.examiningDoctor.split(" (")[0]} />
