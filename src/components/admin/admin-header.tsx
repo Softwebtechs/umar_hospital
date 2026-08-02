@@ -4,10 +4,11 @@ import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { Menu, X, LayoutDashboard, FilePlus2, LogOut } from "lucide-react";
+import { Menu, X, LayoutDashboard, ListChecks, FilePlus2, LogOut } from "lucide-react";
 
 const navItems = [
   { name: "Dashboard", href: "/admin", icon: LayoutDashboard },
+  { name: "All Certificates", href: "/admin/certificates", icon: ListChecks },
   { name: "New Certificate", href: "/admin/certificates/new", icon: FilePlus2 },
 ];
 

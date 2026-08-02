@@ -1,93 +1,33 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { Search, Eye, Download, FileText, ChevronLeft, ChevronRight } from "lucide-react";
 import {
-  Search,
-  Eye,
-  Download,
-  FileText,
-  CheckCircle2,
-  XCircle,
-  CalendarClock,
-  AlertTriangle,
-} from "lucide-react";
-
-export type LogRow = {
-  id: string;
-  serial: string;
-  createdAt: string;
-  fullName: string;
-  gender: string;
-  passportNo: string;
-  postAppliedFor: string;
-  country: string;
-  examinationDate: string;
-  expiryDate: string;
-  result: string;
-  doctor: string;
-};
+  expiryState,
+  toneClasses,
+  resultClasses,
+  type LogRow,
+} from "@/lib/certificate-log";
 
 type Filter = "ALL" | "FIT" | "UNFIT" | "EXPIRED";
 
-function expiryState(expiryDate: string) {
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const expiry = new Date(expiryDate);
-  if (Number.isNaN(expiry.getTime())) return { label: "—", tone: "muted" as const };
-
-  const days = Math.round((expiry.getTime() - today.getTime()) / 86_400_000);
-  if (days < 0) return { label: "Expired", tone: "danger" as const };
-  if (days <= 30) return { label: `${days}d left`, tone: "warn" as const };
-  return { label: "Valid", tone: "ok" as const };
-}
-
-const toneClasses = {
-  ok: "bg-[#f1f7ec] text-[#4da028]",
-  warn: "bg-amber-50 text-amber-700",
-  danger: "bg-[#fdeceb] text-[#e5352a]",
-  muted: "bg-gray-100 text-gray-500",
-};
-
-function StatCard({
-  icon: Icon,
-  label,
-  value,
-  accent,
-}: {
-  icon: React.ElementType;
-  label: string;
-  value: number;
-  accent: string;
-}) {
-  return (
-    <div className="flex items-center gap-3 rounded-2xl bg-white p-4 shadow-md">
-      <span className={`flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full ${accent}`}>
-        <Icon className="h-5 w-5 text-white" aria-hidden="true" />
-      </span>
-      <span className="min-w-0">
-        <span className="block text-2xl font-extrabold leading-none text-[#1f2937]">{value}</span>
-        <span className="mt-1 block truncate text-xs font-semibold text-[#5b6472]">{label}</span>
-      </span>
-    </div>
-  );
-}
+const PAGE_SIZE = 5;
 
 export default function CertificateLog({ rows }: { rows: LogRow[] }) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("ALL");
+  const [page, setPage] = useState(1);
 
-  const stats = useMemo(() => {
-    const now = new Date();
-    const monthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
-    return {
-      total: rows.length,
+  const counts = useMemo(
+    () => ({
+      all: rows.length,
       fit: rows.filter((r) => r.result === "FIT").length,
       unfit: rows.filter((r) => r.result !== "FIT").length,
-      thisMonth: rows.filter((r) => r.createdAt.startsWith(monthKey)).length,
       expired: rows.filter((r) => expiryState(r.expiryDate).tone === "danger").length,
-    };
-  }, [rows]);
+    }),
+    [rows]
+  );
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -103,24 +43,42 @@ export default function CertificateLog({ rows }: { rows: LogRow[] }) {
     });
   }, [rows, query, filter]);
 
+  const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+
+  // Snap back into range whenever the result set shrinks under the current page.
+  useEffect(() => {
+    setPage((p) => Math.min(p, pageCount));
+  }, [pageCount]);
+
+  const currentPage = Math.min(page, pageCount);
+  const start = (currentPage - 1) * PAGE_SIZE;
+  const visible = filtered.slice(start, start + PAGE_SIZE);
+
+  const changeFilter = (key: Filter) => {
+    setFilter(key);
+    setPage(1);
+  };
+
+  const changeQuery = (value: string) => {
+    setQuery(value);
+    setPage(1);
+  };
+
   const filters: { key: Filter; label: string }[] = [
-    { key: "ALL", label: `All (${stats.total})` },
-    { key: "FIT", label: `Fit (${stats.fit})` },
-    { key: "UNFIT", label: `Unfit (${stats.unfit})` },
-    { key: "EXPIRED", label: `Expired (${stats.expired})` },
+    { key: "ALL", label: `All (${counts.all})` },
+    { key: "FIT", label: `Fit (${counts.fit})` },
+    { key: "UNFIT", label: `Unfit (${counts.unfit})` },
+    { key: "EXPIRED", label: `Expired (${counts.expired})` },
   ];
 
-  return (
-    <div className="space-y-6">
-      {/* Stats */}
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5">
-        <StatCard icon={FileText} label="Total Issued" value={stats.total} accent="bg-[#2f56b5]" />
-        <StatCard icon={CheckCircle2} label="Fit" value={stats.fit} accent="bg-[#5cb832]" />
-        <StatCard icon={XCircle} label="Unfit" value={stats.unfit} accent="bg-[#e5352a]" />
-        <StatCard icon={CalendarClock} label="This Month" value={stats.thisMonth} accent="bg-[#1e3f92]" />
-        <StatCard icon={AlertTriangle} label="Expired" value={stats.expired} accent="bg-amber-500" />
-      </div>
+  // Compact page numbers: always show first, last, current and its neighbours.
+  const pageNumbers = useMemo(() => {
+    const pages = new Set<number>([1, pageCount, currentPage, currentPage - 1, currentPage + 1]);
+    return [...pages].filter((p) => p >= 1 && p <= pageCount).sort((a, b) => a - b);
+  }, [pageCount, currentPage]);
 
+  return (
+    <div className="space-y-5">
       {/* Search + filters */}
       <div className="flex flex-col gap-3 rounded-2xl bg-white p-4 shadow-md lg:flex-row lg:items-center lg:justify-between">
         <div className="relative w-full lg:max-w-sm">
@@ -131,7 +89,7 @@ export default function CertificateLog({ rows }: { rows: LogRow[] }) {
           <input
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => changeQuery(e.target.value)}
             placeholder="Search name, passport, country, certificate no…"
             className="w-full rounded-xl border border-gray-300 py-2.5 pl-10 pr-4 text-sm outline-none transition focus:border-[#4066c9] focus:ring-2 focus:ring-[#4066c9]/20"
           />
@@ -141,7 +99,7 @@ export default function CertificateLog({ rows }: { rows: LogRow[] }) {
           {filters.map((f) => (
             <button
               key={f.key}
-              onClick={() => setFilter(f.key)}
+              onClick={() => changeFilter(f.key)}
               className={`rounded-lg px-3.5 py-2 text-xs font-bold transition ${
                 filter === f.key
                   ? "bg-[#2f56b5] text-white shadow"
@@ -174,7 +132,7 @@ export default function CertificateLog({ rows }: { rows: LogRow[] }) {
           <>
             {/* Mobile cards */}
             <ul className="divide-y divide-gray-100 lg:hidden">
-              {filtered.map((row) => {
+              {visible.map((row) => {
                 const exp = expiryState(row.expiryDate);
                 return (
                   <li key={row.id}>
@@ -188,11 +146,7 @@ export default function CertificateLog({ rows }: { rows: LogRow[] }) {
                           <p className="mt-0.5 font-mono text-[11px] text-[#2f56b5]">{row.serial}</p>
                         </div>
                         <span
-                          className={`flex-shrink-0 rounded-full px-2.5 py-1 text-xs font-bold ${
-                            row.result === "FIT"
-                              ? "bg-[#f1f7ec] text-[#4da028]"
-                              : "bg-[#fdeceb] text-[#e5352a]"
-                          }`}
+                          className={`flex-shrink-0 rounded-full px-2.5 py-1 text-xs font-bold ${resultClasses(row.result)}`}
                         >
                           {row.result}
                         </span>
@@ -243,7 +197,7 @@ export default function CertificateLog({ rows }: { rows: LogRow[] }) {
                   </tr>
                 </thead>
                 <tbody>
-                  {filtered.map((row) => {
+                  {visible.map((row) => {
                     const exp = expiryState(row.expiryDate);
                     return (
                       <tr key={row.id} className="border-b border-gray-100 transition hover:bg-[#f8fafc]">
@@ -266,13 +220,7 @@ export default function CertificateLog({ rows }: { rows: LogRow[] }) {
                         </td>
                         <td className="px-4 py-3.5 text-xs text-[#5b6472]">{row.doctor}</td>
                         <td className="px-4 py-3.5">
-                          <span
-                            className={`rounded-full px-2.5 py-1 text-xs font-bold ${
-                              row.result === "FIT"
-                                ? "bg-[#f1f7ec] text-[#4da028]"
-                                : "bg-[#fdeceb] text-[#e5352a]"
-                            }`}
-                          >
+                          <span className={`rounded-full px-2.5 py-1 text-xs font-bold ${resultClasses(row.result)}`}>
                             {row.result}
                           </span>
                         </td>
@@ -302,15 +250,60 @@ export default function CertificateLog({ rows }: { rows: LogRow[] }) {
                 </tbody>
               </table>
             </div>
+
+            {/* Pagination */}
+            <div className="flex flex-col items-center justify-between gap-3 border-t border-gray-100 px-4 py-3.5 sm:flex-row">
+              <p className="text-xs text-[#5b6472]">
+                Showing <span className="font-bold text-[#1f2937]">{start + 1}</span>–
+                <span className="font-bold text-[#1f2937]">{start + visible.length}</span> of{" "}
+                <span className="font-bold text-[#1f2937]">{filtered.length}</span>
+              </p>
+
+              {pageCount > 1 && (
+                <nav className="flex items-center gap-1.5" aria-label="Pagination">
+                  <button
+                    onClick={() => setPage(currentPage - 1)}
+                    disabled={currentPage === 1}
+                    className="inline-flex items-center gap-1 rounded-lg border border-gray-200 px-3 py-2 text-xs font-semibold text-[#5b6472] transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    <ChevronLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                    Prev
+                  </button>
+
+                  {pageNumbers.map((p, i) => {
+                    const gap = i > 0 && p - pageNumbers[i - 1] > 1;
+                    return (
+                      <span key={p} className="flex items-center gap-1.5">
+                        {gap && <span className="px-1 text-xs text-gray-400">…</span>}
+                        <button
+                          onClick={() => setPage(p)}
+                          aria-current={p === currentPage ? "page" : undefined}
+                          className={`h-8 min-w-8 rounded-lg px-2.5 text-xs font-bold transition ${
+                            p === currentPage
+                              ? "bg-[#2f56b5] text-white shadow"
+                              : "border border-gray-200 text-[#5b6472] hover:bg-gray-50"
+                          }`}
+                        >
+                          {p}
+                        </button>
+                      </span>
+                    );
+                  })}
+
+                  <button
+                    onClick={() => setPage(currentPage + 1)}
+                    disabled={currentPage === pageCount}
+                    className="inline-flex items-center gap-1 rounded-lg border border-gray-200 px-3 py-2 text-xs font-semibold text-[#5b6472] transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    Next
+                    <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                </nav>
+              )}
+            </div>
           </>
         )}
       </div>
-
-      {filtered.length > 0 && (
-        <p className="text-center text-xs text-[#5b6472]">
-          Showing {filtered.length} of {rows.length} certificate{rows.length === 1 ? "" : "s"}
-        </p>
-      )}
     </div>
   );
 }
