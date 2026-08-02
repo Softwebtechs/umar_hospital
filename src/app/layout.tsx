@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     "Umar Emergency Clinic",
     "Gopalganj hospital",
     "24x7 emergency Gopalganj",
-    "ICU NICU Gopalganj",
+    "ICU  Gopalganj",
     "ambulance Gopalganj",
     "Dr. R. Alam",
     "Dr. R. N. Mishra",
