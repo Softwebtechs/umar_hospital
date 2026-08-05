@@ -10,14 +10,19 @@ import { CertificatePDF } from "@/components/certificate/certificate-pdf";
 
 export const runtime = "nodejs";
 
-let cachedLogo: string | null = null;
+type ImageCache = { logo: string | null; clinic: string | null; signature: string | null };
+const cache: ImageCache = { logo: null, clinic: null, signature: null };
 
-async function getLogoDataUrl() {
-  if (!cachedLogo) {
-    const bytes = await readFile(path.join(process.cwd(), "public", "images", "umar-logo.jpg"));
-    cachedLogo = `data:image/jpeg;base64,${bytes.toString("base64")}`;
-  }
-  return cachedLogo;
+async function dataUrl(file: string, mime: string) {
+  const bytes = await readFile(path.join(process.cwd(), "public", "images", file));
+  return `data:${mime};base64,${bytes.toString("base64")}`;
+}
+
+async function getImages() {
+  if (!cache.logo) cache.logo = await dataUrl("umar-logo.jpg", "image/jpeg");
+  if (!cache.clinic) cache.clinic = await dataUrl("stamp-clinic.png", "image/png");
+  if (!cache.signature) cache.signature = await dataUrl("signature-doctor.png", "image/png");
+  return { logo: cache.logo!, clinic: cache.clinic!, signature: cache.signature! };
 }
 
 export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -32,13 +37,19 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
   const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000";
   const verifyUrl = `${baseUrl}/verify/${id}`;
 
-  const [qrDataUrl, logoDataUrl] = await Promise.all([
-    QRCode.toDataURL(verifyUrl, { margin: 1, width: 300 }),
-    getLogoDataUrl(),
+  const [qrDataUrl, images] = await Promise.all([
+    QRCode.toDataURL(verifyUrl, { margin: 1, width: 200 }),
+    getImages(),
   ]);
 
   const buffer = await renderToBuffer(
-    <CertificatePDF certificate={certificate} qrDataUrl={qrDataUrl} logoDataUrl={logoDataUrl} />
+    <CertificatePDF
+      certificate={certificate}
+      qrDataUrl={qrDataUrl}
+      logoDataUrl={images.logo}
+      stampClinicDataUrl={images.clinic}
+      signatureDataUrl={images.signature}
+    />
   );
 
   return new NextResponse(new Uint8Array(buffer), {

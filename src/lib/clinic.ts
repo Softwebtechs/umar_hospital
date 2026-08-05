@@ -6,8 +6,8 @@
 export const clinic = {
   name: "Umar Emergency Clinic",
   subtitle: "& Diagnostic Centre",
-  addressLine: "Jangaliya Mor, Janta Cinema Road, Opposite Raymond Showroom, Gopalganj, Bihar - 841428",
-  shortAddress: "Jangaliya Mor, Janta Cinema Road, Gopalganj",
+  addressLine: "22, Front of Raymond Showroom, Jangaliya More, Janata Cinema, Gopalganj, PIN 841428, Bihar, India",
+  shortAddress: "Jangaliya More, Janata Cinema, Gopalganj",
   phone: "+91 90068 84451",
   phoneHref: "tel:+919006884451",
   whatsapp: "+91 88737 34019",
