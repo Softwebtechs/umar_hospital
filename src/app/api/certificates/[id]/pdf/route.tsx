@@ -10,8 +10,8 @@ import { CertificatePDF } from "@/components/certificate/certificate-pdf";
 
 export const runtime = "nodejs";
 
-type ImageCache = { logo: string | null; clinic: string | null; signature: string | null };
-const cache: ImageCache = { logo: null, clinic: null, signature: null };
+type ImageCache = { logo: string | null; clinic: string | null; signature: string | null; isoBadge: string | null };
+const cache: ImageCache = { logo: null, clinic: null, signature: null, isoBadge: null };
 
 async function dataUrl(file: string, mime: string) {
   const bytes = await readFile(path.join(process.cwd(), "public", "images", file));
@@ -22,7 +22,8 @@ async function getImages() {
   if (!cache.logo) cache.logo = await dataUrl("umar-logo.jpg", "image/jpeg");
   if (!cache.clinic) cache.clinic = await dataUrl("stamp-clinic.png", "image/png");
   if (!cache.signature) cache.signature = await dataUrl("signature-doctor.png", "image/png");
-  return { logo: cache.logo!, clinic: cache.clinic!, signature: cache.signature! };
+  if (!cache.isoBadge) cache.isoBadge = await dataUrl("iso-badge.png", "image/png");
+  return { logo: cache.logo!, clinic: cache.clinic!, signature: cache.signature!, isoBadge: cache.isoBadge! };
 }
 
 export async function GET(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -49,6 +50,7 @@ export async function GET(request: NextRequest, { params }: { params: Promise<{ 
       logoDataUrl={images.logo}
       stampClinicDataUrl={images.clinic}
       signatureDataUrl={images.signature}
+      isoBadgeDataUrl={images.isoBadge}
     />
   );
 

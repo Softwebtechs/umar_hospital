@@ -1,7 +1,9 @@
 "use client";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+
 import {
   Menu,
   X,
@@ -11,9 +13,10 @@ import {
   MapPin,
   Clock3,
   Stethoscope,
-  ShieldCheck,
   HeartPulse,
+  Mail,
 } from "lucide-react";
+
 import { FaWhatsapp } from "react-icons/fa";
 
 /* =========================================================
@@ -38,8 +41,14 @@ const PHONE_DISPLAY = "+91 90068 84451";
 const WHATSAPP_NUMBER = "918873734019";
 const WHATSAPP_DISPLAY = "+91 88737 34019";
 
+const EMAIL = "umaremergencyclinic@gmail.com";
+
 const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
   "Hello! I would like to book an appointment with a doctor at Umar Emergency Clinic."
+)}`;
+
+const EMAIL_LINK = `mailto:${EMAIL}?subject=${encodeURIComponent(
+  "Enquiry - Umar Emergency Clinic"
 )}`;
 
 /* =========================================================
@@ -105,7 +114,7 @@ export default function Header() {
   ======================================================= */
 
   useEffect(() => {
-    const handleKeyDown = (event:any) => {
+    const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setMobileMenuOpen(false);
       }
@@ -132,17 +141,13 @@ export default function Header() {
 
   return (
     <>
-      {/* =====================================================
-          HEADER
-      ===================================================== */}
-
       <header className="sticky top-0 z-[99] w-full">
         {/* ===================================================
             EMERGENCY TOP BAR
         =================================================== */}
 
         <div className="relative overflow-hidden border-b border-[#4066c9]/10 bg-white">
-          {/* Background Decoration */}
+          {/* Background decoration */}
 
           <div className="pointer-events-none absolute -left-12 top-0 h-24 w-24 rounded-full bg-[#4066c9]/10 blur-3xl" />
 
@@ -150,20 +155,18 @@ export default function Header() {
 
           <div className="container relative mx-auto px-3 sm:px-6 lg:px-8">
             {/* ===============================================
-                MOBILE EMERGENCY BAR
+                MOBILE TOP BAR
             =============================================== */}
 
             <div className="py-2 sm:hidden">
-              {/* Top Row */}
+              {/* Primary Row */}
 
               <div className="flex items-center justify-between gap-2">
-                {/* Emergency Info */}
+                {/* Emergency */}
 
                 <div className="flex min-w-0 items-center gap-2">
-                  {/* Emergency Icon */}
-
                   <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#4066c9]/10 bg-[#4066c9]/5">
-                    {/* Online Indicator */}
+                    {/* Live indicator */}
 
                     <span className="absolute -right-0.5 -top-0.5 flex h-3 w-3">
                       <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#5cb832] opacity-40" />
@@ -172,12 +175,10 @@ export default function Header() {
                     </span>
 
                     <Siren
-                      className="h-[17px] w-[17px] text-[#4066c9]"
+                      className="h-[17px] w-[17px] text-[#e5352a]"
                       aria-hidden="true"
                     />
                   </span>
-
-                  {/* Emergency Text */}
 
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
@@ -185,7 +186,7 @@ export default function Header() {
                         Emergency Care
                       </span>
 
-                      <span className="rounded-full bg-[#5cb832] px-1.5 py-[3px] text-[7px] font-black leading-none text-white shadow-sm min-[360px]:text-[8px]">
+                      <span className="rounded-full bg-[#e5352a] px-1.5 py-[3px] text-[7px] font-black leading-none text-white shadow-sm min-[360px]:text-[8px]">
                         24×7
                       </span>
                     </div>
@@ -199,35 +200,29 @@ export default function Header() {
                 {/* Quick Actions */}
 
                 <div className="flex shrink-0 items-center gap-1.5">
-                  {/* Call */}
-
                   <a
                     href={`tel:${PHONE_NUMBER}`}
                     aria-label="Call Umar Emergency Clinic"
-                    className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#4066c9] text-white shadow-[0_5px_14px_rgba(64,102,201,0.25)] transition-all duration-200 active:scale-90"
+                    className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#4066c9] text-white shadow-[0_5px_14px_rgba(64,102,201,0.25)] transition-all active:scale-90 hover:no-underline"
                   >
                     <Phone className="h-4 w-4" />
                   </a>
-
-                  {/* WhatsApp */}
 
                   <a
                     href={WHATSAPP_LINK}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="WhatsApp Umar Emergency Clinic"
-                    className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#5cb832] text-white shadow-[0_5px_14px_rgba(92,184,50,0.25)] transition-all duration-200 active:scale-90"
+                    className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#5cb832] text-white shadow-[0_5px_14px_rgba(92,184,50,0.25)] transition-all active:scale-90 hover:no-underline"
                   >
                     <FaWhatsapp className="h-[18px] w-[18px]" />
                   </a>
                 </div>
               </div>
 
-              {/* Mobile Secondary Row */}
+              {/* Secondary Row */}
 
               <div className="mt-2 flex items-center justify-between rounded-xl border border-[#4066c9]/10 bg-gradient-to-r from-[#f3f7ff] via-[#f8faff] to-[#f3faef] px-3 py-1.5">
-                {/* Phone */}
-
                 <a
                   href={`tel:${PHONE_NUMBER}`}
                   className="flex min-w-0 items-center gap-1.5 text-[#263b72] hover:no-underline"
@@ -239,11 +234,7 @@ export default function Header() {
                   </span>
                 </a>
 
-                {/* Divider */}
-
                 <span className="mx-2 h-3 w-px bg-[#263b72]/15" />
-
-                {/* Open */}
 
                 <div className="flex shrink-0 items-center gap-1.5">
                   <span className="relative flex h-1.5 w-1.5">
@@ -252,7 +243,7 @@ export default function Header() {
                     <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#5cb832]" />
                   </span>
 
-                  <span className="text-[8px] font-black uppercase tracking-[0.08em] text-[#4b932a]">
+                  <span className="text-[8px] font-black uppercase tracking-[0.05em] text-[#4b932a]">
                     Open Now
                   </span>
                 </div>
@@ -260,16 +251,14 @@ export default function Header() {
             </div>
 
             {/* ===============================================
-                TABLET + DESKTOP EMERGENCY BAR
+                TABLET + DESKTOP TOP BAR
             =============================================== */}
 
             <div className="hidden min-h-[42px] items-center justify-between gap-4 sm:flex">
-              {/* Left */}
+              {/* Emergency Services */}
 
               <div className="flex min-w-0 items-center gap-2.5">
-                {/* 24/7 */}
-
-                <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-[#5cb832] px-2.5 py-1 shadow-[0_3px_10px_rgba(92,184,50,0.20)]">
+                <span className="flex shrink-0 items-center gap-1.5 rounded-full bg-[#e5352a] px-2.5 py-1 shadow-[0_3px_10px_rgba(229,53,42,0.18)]">
                   <span className="relative flex h-2 w-2">
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-60" />
 
@@ -281,10 +270,11 @@ export default function Header() {
                   </span>
                 </span>
 
-                {/* Services */}
-
                 <div className="flex items-center gap-2">
-                  <Siren className="h-3.5 w-3.5 shrink-0 text-[#4066c9]" />
+                  <Siren
+                    className="h-3.5 w-3.5 shrink-0 text-[#e5352a]"
+                    aria-hidden="true"
+                  />
 
                   <p className="whitespace-nowrap text-[10px] font-extrabold tracking-[0.025em] text-[#263b72] md:text-[11px] lg:text-xs">
                     EMERGENCY
@@ -292,10 +282,6 @@ export default function Header() {
                     <span className="mx-1.5 text-[#5cb832]">•</span>
 
                     ICU
-
-                    <span className="mx-1.5 text-[#5cb832]">•</span>
-
-                   
 
                     <span className="mx-1.5 text-[#5cb832]">•</span>
 
@@ -308,9 +294,9 @@ export default function Header() {
                 </div>
               </div>
 
-              {/* Right */}
+              {/* Contact */}
 
-              <div className="flex shrink-0 items-center gap-2 lg:gap-3">
+              <div className="flex shrink-0 items-center gap-1 xl:gap-2">
                 {/* Phone */}
 
                 <a
@@ -321,12 +307,12 @@ export default function Header() {
                     <Phone className="h-3 w-3 text-[#4066c9] transition-colors group-hover:text-white" />
                   </span>
 
-                  <span className="text-[10px] font-extrabold md:text-[11px] lg:text-xs">
+                  <span className="text-[10px] font-extrabold md:text-[11px]">
                     {PHONE_DISPLAY}
                   </span>
                 </a>
 
-                <span className="h-4 w-px bg-[#263b72]/15" />
+                <span className="hidden h-4 w-px bg-[#263b72]/15 md:block" />
 
                 {/* WhatsApp */}
 
@@ -334,37 +320,53 @@ export default function Header() {
                   href={WHATSAPP_LINK}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center gap-1.5 rounded-full px-2 py-1 text-[#263b72] transition-all duration-300 hover:bg-[#5cb832]/5 hover:text-[#4b932a] hover:no-underline"
+                  className="group hidden items-center gap-1.5 rounded-full px-2 py-1 text-[#263b72] transition-all duration-300 hover:bg-[#5cb832]/5 hover:text-[#4b932a] hover:no-underline md:flex"
                 >
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#5cb832]/10 transition-colors group-hover:bg-[#5cb832]">
                     <FaWhatsapp className="h-3.5 w-3.5 text-[#5cb832] transition-colors group-hover:text-white" />
                   </span>
 
-                  <span className="text-[10px] font-extrabold md:text-[11px] lg:text-xs">
+                  <span className="text-[10px] font-extrabold lg:text-[11px]">
                     {WHATSAPP_DISPLAY}
                   </span>
                 </a>
 
-                {/* Open Status */}
+                {/* Email — XL desktop */}
 
-                <div className="hidden items-center gap-1.5 rounded-full bg-[#5cb832]/10 px-2.5 py-1.5 xl:flex">
-                  <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#5cb832] opacity-50" />
+                <span className="hidden h-4 w-px bg-[#263b72]/15 xl:block" />
 
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-[#5cb832]" />
+                <a
+                  href={EMAIL_LINK}
+                  aria-label={`Email ${EMAIL}`}
+                  className="group hidden items-center gap-1.5 rounded-full px-2 py-1 text-[#263b72] transition-all duration-300 hover:bg-[#4066c9]/5 hover:text-[#4066c9] hover:no-underline xl:flex"
+                >
+                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#4066c9]/10 transition-colors group-hover:bg-[#4066c9]">
+                    <Mail className="h-3.5 w-3.5 text-[#4066c9] transition-colors group-hover:text-white" />
                   </span>
 
-                  <span className="text-[10px] font-extrabold text-[#4b932a]">
-                    OPEN NOW
+                  <span className="text-[10px] font-extrabold">
+                    {EMAIL}
+                  </span>
+                </a>
+
+                <span className="hidden h-4 w-px bg-[#263b72]/15 lg:block" />
+
+                {/* Open */}
+
+                <div className="hidden items-center gap-1.5 rounded-full bg-[#5cb832]/10 px-2.5 py-1.5 lg:flex">
+                  <span className="relative flex h-1.5 w-1.5">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#5cb832] opacity-60" />
+
+                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-[#5cb832]" />
+                  </span>
+
+                  <span className="text-[8px] font-black uppercase tracking-[0.07em] text-[#4b932a] xl:text-[9px]">
+                    Open Now
                   </span>
                 </div>
               </div>
             </div>
           </div>
-
-          {/* Emergency Bottom Line */}
-
-          <div className="h-[2px] bg-gradient-to-r from-[#4066c9] via-[#5cb832] to-[#4066c9]" />
         </div>
 
         {/* ===================================================
@@ -401,16 +403,10 @@ export default function Header() {
                 aria-label="Umar Emergency Clinic Home"
                 className="group flex min-w-0 items-center gap-2.5 hover:no-underline sm:gap-3"
               >
-                {/* ===========================================
-                    LOGO - CROP FIXED
-                =========================================== */}
+                {/* Logo */}
 
                 <div className="relative shrink-0">
-                  {/* Glow */}
-
                   <div className="absolute -inset-1 rounded-2xl bg-gradient-to-br from-[#4066c9]/15 via-[#77ce49]/10 to-[#5cb832]/15 blur-md" />
-
-                  {/* White Logo Container */}
 
                   <div
                     className={`relative flex items-center justify-center overflow-hidden rounded-2xl border border-[#4066c9]/10 bg-white shadow-[0_5px_18px_rgba(47,86,181,0.14)] transition-all duration-300 ${
@@ -429,16 +425,12 @@ export default function Header() {
                     />
                   </div>
 
-                  {/* Status */}
-
                   <span className="absolute -right-0.5 -top-0.5 flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 border-white bg-[#5cb832] shadow-sm">
                     <span className="h-1.5 w-1.5 rounded-full bg-white" />
                   </span>
                 </div>
 
-                {/* ===========================================
-                    BRAND TEXT
-                =========================================== */}
+                {/* Brand */}
 
                 <div className="min-w-0">
                   <span className="block truncate text-[14px] font-black leading-[1.1] tracking-[-0.025em] text-[#263b72] min-[360px]:text-[15px] min-[390px]:text-[16px] sm:text-xl lg:text-[22px]">
@@ -510,12 +502,10 @@ export default function Header() {
               </div>
 
               {/* =============================================
-                  MOBILE NAVBAR ACTIONS
+                  MOBILE ACTIONS
               ============================================= */}
 
               <div className="flex shrink-0 items-center gap-1.5 lg:hidden">
-                {/* WhatsApp */}
-
                 <a
                   href={WHATSAPP_LINK}
                   target="_blank"
@@ -526,25 +516,23 @@ export default function Header() {
                   <FaWhatsapp className="h-[19px] w-[19px]" />
                 </a>
 
-                {/* Menu */}
-
                 <button
                   type="button"
                   aria-label="Open main menu"
                   aria-expanded={mobileMenuOpen}
                   aria-controls="mobile-navigation"
                   onClick={() => setMobileMenuOpen(true)}
-                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#4066c9]/10 bg-[#4066c9]/[0.07] text-[#2f56b5] shadow-[0_3px_10px_rgba(64,102,201,0.10)] transition-all duration-200 active:scale-90"
+                  className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#4066c9]/10 bg-[#4066c9]/[0.07] text-[#2f56b5] shadow-[0_3px_10px_rgba(64,102,201,0.10)] transition-all active:scale-90"
                 >
-                  <Menu className="h-[22px] w-[22px]" />
+                  <Menu className="h-5 w-5" />
                 </button>
               </div>
             </div>
           </div>
 
-          {/* Navbar Bottom Brand Line */}
+          {/* Brand Line */}
 
-          <div className="h-[3px] w-full bg-gradient-to-r from-[#4066c9] via-[#77ce49] to-[#5cb832]" />
+          <div className="h-[3px] w-full bg-gradient-to-r from-[#4066c9] via-[#5cb832] to-[#4066c9]" />
         </div>
       </header>
 
@@ -553,7 +541,7 @@ export default function Header() {
       ===================================================== */}
 
       <div
-        className={`fixed inset-0 z-[200] lg:hidden ${
+        className={`fixed inset-0 z-[150] lg:hidden ${
           mobileMenuOpen ? "pointer-events-auto" : "pointer-events-none"
         }`}
       >
@@ -585,8 +573,6 @@ export default function Header() {
           =============================================== */}
 
           <div className="relative shrink-0 overflow-hidden bg-white px-4 pb-4 pt-4">
-            {/* Decorations */}
-
             <div className="pointer-events-none absolute -right-16 -top-16 h-36 w-36 rounded-full bg-[#4066c9]/10 blur-3xl" />
 
             <div className="pointer-events-none absolute -left-10 bottom-0 h-24 w-24 rounded-full bg-[#5cb832]/10 blur-3xl" />
@@ -599,9 +585,7 @@ export default function Header() {
                 onClick={closeMobileMenu}
                 className="flex min-w-0 items-center gap-2.5 hover:no-underline"
               >
-                {/* =========================================
-                    DRAWER LOGO - CROP FIXED
-                ========================================= */}
+                {/* Logo */}
 
                 <div className="relative shrink-0">
                   <div className="absolute -inset-1 rounded-xl bg-gradient-to-br from-[#4066c9]/15 to-[#5cb832]/15 blur-sm" />
@@ -619,20 +603,15 @@ export default function Header() {
                   <span className="absolute -right-0.5 -top-0.5 h-3 w-3 rounded-full border-2 border-white bg-[#5cb832]" />
                 </div>
 
-                {/* Text */}
-
                 <div className="min-w-0">
-                  <p className="truncate text-[14px] font-black leading-tight text-[#263b72] min-[360px]:text-[15px]">
-                    Umar Emergency Clinic
+                  <p className="truncate text-[15px] font-black leading-tight text-[#263b72]">
+                    Umar Emergency{" "}
+                    <span className="text-[#4066c9]">Clinic</span>
                   </p>
 
-                  <div className="mt-1 flex items-center gap-1">
-                    <MapPin className="h-3 w-3 shrink-0 text-[#5cb832]" />
-
-                    <p className="truncate text-[8.5px] font-bold text-[#667085]">
-                      Diagnostic Centre · Gopalganj
-                    </p>
-                  </div>
+                  <p className="mt-1 truncate text-[8.5px] font-semibold text-[#667085]">
+                    &amp; Diagnostic Centre, Gopalganj
+                  </p>
                 </div>
               </Link>
 
@@ -642,33 +621,54 @@ export default function Header() {
                 type="button"
                 onClick={closeMobileMenu}
                 aria-label="Close main menu"
-                className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#e5e9f2] bg-[#f6f8fc] text-[#475467] transition-all active:scale-90"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#4066c9]/10 bg-[#f4f7ff] text-[#475467] transition-all active:scale-90"
               >
-                <X className="h-5 w-5" />
+                <X className="h-[18px] w-[18px]" />
               </button>
             </div>
 
-            {/* Open Status */}
+            {/* Emergency Status */}
 
-            <div className="relative mt-4 flex items-center justify-between rounded-xl border border-[#5cb832]/15 bg-[#5cb832]/[0.07] px-3.5 py-2.5">
-              <div className="flex items-center gap-2">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#5cb832] opacity-50" />
+            <div className="relative mt-4 overflow-hidden rounded-xl bg-[#263b72] px-3.5 py-3">
+              <div className="pointer-events-none absolute -right-8 -top-8 h-20 w-20 rounded-full bg-[#5cb832]/15 blur-2xl" />
 
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#5cb832]" />
-                </span>
+              <div className="relative flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#e5352a]">
+                    <Siren className="h-4 w-4 text-white" />
+                  </span>
 
-                <span className="text-[11px] font-extrabold text-[#458d27]">
-                  Open 24 Hours
-                </span>
+                  <div>
+                    <div className="flex items-center gap-1.5">
+                      <p className="text-[10px] font-black text-white">
+                        Emergency Care
+                      </p>
+
+                      <span className="rounded-full bg-[#5cb832] px-1.5 py-0.5 text-[7px] font-black text-white">
+                        24×7
+                      </span>
+                    </div>
+
+                    <p className="mt-1 text-[8px] font-semibold text-white/65">
+                      ICU · Ventilator · Ambulance
+                    </p>
+                  </div>
+                </div>
+
+                <Clock3 className="h-3 w-3 text-white/60" />
               </div>
 
-              <div className="flex items-center gap-1">
-                <Clock3 className="h-3 w-3 text-[#667085]" />
+              {/* Services */}
 
-                <span className="text-[9px] font-bold text-[#667085]">
-                  Emergency Available
-                </span>
+              <div className="relative mt-3 grid grid-cols-3 gap-1.5">
+                {["ICU", "Ventilator", "Ambulance"].map((service) => (
+                  <span
+                    key={service}
+                    className="flex min-h-[30px] items-center justify-center rounded-lg border border-white/10 bg-white/[0.08] px-1 text-center text-[8px] font-bold text-white/90"
+                  >
+                    {service}
+                  </span>
+                ))}
               </div>
             </div>
           </div>
@@ -678,17 +678,15 @@ export default function Header() {
           <div className="h-[3px] shrink-0 bg-gradient-to-r from-[#4066c9] via-[#77ce49] to-[#5cb832]" />
 
           {/* ===============================================
-              SCROLLABLE DRAWER CONTENT
+              SCROLLABLE CONTENT
           =============================================== */}
 
           <div className="flex-1 overflow-y-auto px-4 py-5">
-            {/* Menu Heading */}
+            {/* Menu */}
 
             <p className="mb-3 px-1 text-[9px] font-black uppercase tracking-[0.18em] text-[#98a2b3]">
               Main Menu
             </p>
-
-            {/* Navigation */}
 
             <nav>
               <div className="space-y-1.5">
@@ -734,126 +732,125 @@ export default function Header() {
               </div>
             </nav>
 
-            {/* ===============================================
-                EMERGENCY CARD
-            =============================================== */}
+            {/* =============================================
+                CONTACT DETAILS
+            ============================================= */}
 
-            <div className="relative mt-5 overflow-hidden rounded-2xl bg-gradient-to-br from-[#263b72] via-[#3154a5] to-[#4066c9] p-4 text-white shadow-[0_12px_30px_rgba(47,86,181,0.22)]">
-              {/* Decorations */}
+            <p className="mb-3 mt-6 px-1 text-[9px] font-black uppercase tracking-[0.18em] text-[#98a2b3]">
+              Quick Contact
+            </p>
 
-              <div className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-white/10" />
-
-              <div className="pointer-events-none absolute -bottom-10 left-8 h-24 w-24 rounded-full bg-[#77ce49]/15 blur-xl" />
-
-              {/* Header */}
-
-              <div className="relative flex items-start gap-3">
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/10">
-                  <HeartPulse className="h-5 w-5 text-[#b9ef9c]" />
-                </div>
-
-                <div>
-                  <div className="flex items-center gap-2">
-                    <p className="text-[13px] font-black text-2xl text-yellow-400 sm:text-[15px]">
-                      Emergency Care
-                    </p>
-
-                    <span className="rounded-full bg-[#5cb832] px-2 py-0.5 text-[8px] font-black">
-                      24×7
-                    </span>
-                  </div>
-
-                  <p className="mt-1 text-[10px] font-medium leading-[1.6] text-white/75">
-                    Immediate medical assistance when you need it most.
-                  </p>
-                </div>
-              </div>
-
-              {/* Services */}
-
-              <div className="relative mt-4 grid grid-cols-4 gap-1.5">
-                {["ICU", "NICU", "Ventilator", "Ambulance"].map(
-                  (service) => (
-                    <span
-                      key={service}
-                      className="flex min-h-[27px] items-center justify-center rounded-lg border border-white/10 bg-white/[0.08] px-1 text-center text-[8px] font-bold text-white/90"
-                    >
-                      {service}
-                    </span>
-                  )
-                )}
-              </div>
-
-              {/* Emergency Call */}
+            <div className="space-y-2.5">
+              {/* Phone */}
 
               <a
                 href={`tel:${PHONE_NUMBER}`}
-                className="relative mt-4 flex min-h-[43px] items-center justify-center gap-2 rounded-xl bg-white px-2 text-[11px] font-black text-[#3154a5] shadow-lg transition-all active:scale-[0.98] hover:no-underline"
+                className="group flex items-center gap-3 rounded-xl border border-[#4066c9]/10 bg-white p-3 shadow-sm transition-all hover:border-[#4066c9]/20 hover:bg-[#f8faff] hover:no-underline"
               >
-                <Phone className="h-4 w-4" />
-
-                Emergency Call
-
-                <span className="text-[9px] font-bold">
-                  {PHONE_DISPLAY}
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#4066c9]/10">
+                  <Phone className="h-4 w-4 text-[#4066c9]" />
                 </span>
+
+                <div className="min-w-0">
+                  <p className="text-[10px] font-black text-[#344054]">
+                    Call Us
+                  </p>
+
+                  <p className="mt-0.5 text-[9px] font-semibold text-[#667085]">
+                    {PHONE_DISPLAY}
+                  </p>
+                </div>
+
+                <ChevronRight className="ml-auto h-4 w-4 shrink-0 text-[#98a2b3]" />
               </a>
-            </div>
 
-            {/* ===============================================
-                TRUST CARDS
-            =============================================== */}
+              {/* WhatsApp */}
 
-            <div className="mt-3 grid grid-cols-2 gap-2.5">
-              {/* Expert Care */}
+              <a
+                href={WHATSAPP_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center gap-3 rounded-xl border border-[#5cb832]/10 bg-white p-3 shadow-sm transition-all hover:border-[#5cb832]/20 hover:bg-[#f8fcf5] hover:no-underline"
+              >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#5cb832]/10">
+                  <FaWhatsapp className="h-[18px] w-[18px] text-[#5cb832]" />
+                </span>
 
-              <div className="rounded-xl border border-[#4066c9]/10 bg-white p-3 shadow-sm">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#4066c9]/10">
-                  <Stethoscope className="h-4 w-4 text-[#4066c9]" />
+                <div className="min-w-0">
+                  <p className="text-[10px] font-black text-[#344054]">
+                    WhatsApp
+                  </p>
+
+                  <p className="mt-0.5 text-[9px] font-semibold text-[#667085]">
+                    {WHATSAPP_DISPLAY}
+                  </p>
                 </div>
 
-                <p className="mt-2 text-[11px] font-black text-[#344054]">
-                  Expert Care
-                </p>
+                <ChevronRight className="ml-auto h-4 w-4 shrink-0 text-[#98a2b3]" />
+              </a>
 
-                <p className="mt-0.5 text-[8px] font-semibold leading-4 text-[#98a2b3]">
-                  Dedicated medical support
+              {/* Email */}
+
+              <a
+                href={EMAIL_LINK}
+                className="group flex items-center gap-3 rounded-xl border border-[#4066c9]/10 bg-white p-3 shadow-sm transition-all hover:border-[#4066c9]/20 hover:bg-[#f8faff] hover:no-underline"
+              >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#4066c9]/10">
+                  <Mail className="h-4 w-4 text-[#4066c9]" />
+                </span>
+
+                <div className="min-w-0 flex-1">
+                  <p className="text-[10px] font-black text-[#344054]">
+                    Email Us
+                  </p>
+
+                  <p className="mt-0.5 truncate text-[8.5px] font-semibold text-[#667085]">
+                    {EMAIL}
+                  </p>
+                </div>
+
+                <ChevronRight className="h-4 w-4 shrink-0 text-[#98a2b3]" />
+              </a>
+
+              {/* Location */}
+
+              <div className="flex items-center gap-3 rounded-xl border border-[#4066c9]/10 bg-white p-3 shadow-sm">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#4066c9]/10">
+                  <MapPin className="h-4 w-4 text-[#4066c9]" />
+                </span>
+
+                <div className="min-w-0">
+                  <p className="text-[10px] font-black text-[#344054]">
+                    Umar Emergency Clinic
+                  </p>
+
+                  <p className="mt-0.5 text-[8px] font-semibold leading-relaxed text-[#98a2b3]">
+                    Jangaliya Mor, Janta Cinema Road
+                    <br />
+                    Gopalganj, Bihar
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* =============================================
+                TRUST INFO
+            ============================================= */}
+
+            <div className="mt-5 grid grid-cols-2 gap-2">
+              <div className="rounded-xl border border-[#4066c9]/10 bg-[#f3f7ff] p-3 text-center">
+                <Stethoscope className="mx-auto h-4 w-4 text-[#4066c9]" />
+
+                <p className="mt-1.5 text-[8px] font-black text-[#344054]">
+                  Expert Doctors
                 </p>
               </div>
 
-              {/* 24x7 */}
+              <div className="rounded-xl border border-[#5cb832]/10 bg-[#f4faef] p-3 text-center">
+                <HeartPulse className="mx-auto h-4 w-4 text-[#5cb832]" />
 
-              <div className="rounded-xl border border-[#5cb832]/10 bg-white p-3 shadow-sm">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#5cb832]/10">
-                  <ShieldCheck className="h-4 w-4 text-[#5cb832]" />
-                </div>
-
-                <p className="mt-2 text-[11px] font-black text-[#344054]">
-                  24×7 Support
-                </p>
-
-                <p className="mt-0.5 text-[8px] font-semibold leading-4 text-[#98a2b3]">
-                  Emergency assistance
-                </p>
-              </div>
-            </div>
-
-            {/* ===============================================
-                LOCATION
-            =============================================== */}
-
-            <div className="mt-3 flex items-center gap-2.5 rounded-xl border border-[#4066c9]/10 bg-white p-3 shadow-sm">
-              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#4066c9]/10">
-                <MapPin className="h-4 w-4 text-[#4066c9]" />
-              </span>
-
-              <div>
-                <p className="text-[10px] font-black text-[#344054]">
-                  Umar Emergency Clinic
-                </p>
-
-                <p className="mt-0.5 text-[8px] font-semibold text-[#98a2b3]">
-                  Diagnostic Centre · Gopalganj
+                <p className="mt-1.5 text-[8px] font-black text-[#344054]">
+                  Critical Care
                 </p>
               </div>
             </div>
@@ -872,7 +869,6 @@ export default function Header() {
                 className="flex min-h-[49px] items-center justify-center gap-2 rounded-xl border border-[#4066c9]/15 bg-[#4066c9]/[0.07] px-2 text-[12px] font-black text-[#3154a5] transition-all active:scale-[0.97] hover:no-underline"
               >
                 <Phone className="h-4 w-4" />
-
                 Call Now
               </a>
 
@@ -885,7 +881,6 @@ export default function Header() {
                 className="flex min-h-[49px] items-center justify-center gap-2 rounded-xl bg-[#5cb832] px-2 text-[12px] font-black text-white shadow-[0_8px_20px_rgba(92,184,50,0.25)] transition-all active:scale-[0.97] hover:bg-[#50aa2c] hover:no-underline"
               >
                 <FaWhatsapp className="h-[18px] w-[18px]" />
-
                 Book Appointment
               </a>
             </div>

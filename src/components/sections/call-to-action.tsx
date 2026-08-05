@@ -51,7 +51,7 @@ const CallToActionSection = () => {
   return (
     <section
       aria-label="Book an appointment"
-      className="relative overflow-hidden bg-white py-12 sm:py-14 lg:py-20"
+      className="relative overflow-hidden bg-white py-10 sm:py-12 lg:py-14"
     >
       {/* Background decoration */}
 

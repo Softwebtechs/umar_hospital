@@ -251,103 +251,16 @@ export default function HeroCarousel() {
                             IMAGE AREA
                         ===================================== */}
 
-                       <div
-  className="
-    relative
-    flex
-    min-h-[360px]
-    w-full
-    items-center
-    justify-center
-    overflow-hidden
-    rounded-[18px]
-    bg-[#f3f6fb]
-    sm:min-h-[430px]
-    sm:rounded-[23px]
-    md:min-h-[470px]
-    lg:min-h-[500px]
-    xl:min-h-[520px]
-  "
->
-                          {/* =================================
-                              BACKGROUND IMAGE
-                          ================================= */}
-
+                       <div className="relative w-full overflow-hidden rounded-[18px] sm:rounded-[23px]" style={{ aspectRatio: "4/3" }}>
                           <Image
                             src={slide.src}
-                            alt=""
+                            alt={slide.alt}
                             fill
-                            aria-hidden="true"
-                            sizes="(max-width: 1024px) 100vw, 50vw"
-                            className="scale-[1.15] object-cover opacity-[0.07] blur-[25px]"
+                            priority={index === 0}
+                            sizes="(max-width: 640px) 95vw, (max-width: 1024px) 85vw, 50vw"
+                            className="object-cover object-center"
                           />
-
-                          {/* soft gradient */}
-
-                          <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#eef3fd]/80 via-white/40 to-[#f4f9f0]/80" />
-
-                          {/* =================================
-                              ACTUAL IMAGE
-                          ================================= */}
-
-                          {slide.type === "portrait" ? (
-                            /*
-                             * PORTRAIT
-                             *
-                             * Important:
-                             * no fixed width stretching.
-                             * Natural portrait ratio maintained.
-                             */
-                            <div
-                              className="
-                                relative z-10
-                                h-[360px]
-                                aspect-[4/5]
-                                max-w-[85%]
-                                overflow-hidden
-                                sm:h-[430px]
-                                md:h-[470px]
-                                lg:h-[500px]
-                                xl:h-[520px]
-                              "
-                            >
-                              <Image
-                                src={slide.src}
-                                alt={slide.alt}
-                                fill
-                                priority={index === 0}
-                                sizes="
-                                  (max-width: 640px) 80vw,
-                                  (max-width: 1024px) 60vw,
-                                  430px
-                                "
-                                className="object-contain"
-                              />
-                            </div>
-                          ) : (
-                            /*
-                             * LANDSCAPE
-                             */
-                            <div className="relative z-10 w-full px-1 sm:px-2">
-                              <Image
-                                src={slide.src}
-                                alt={slide.alt}
-                                width={slide.width}
-                                height={slide.height}
-                                priority={index === 0}
-                                sizes="
-                                  (max-width: 640px) 95vw,
-                                  (max-width: 1024px) 85vw,
-                                  50vw
-                                "
-                                className="h-auto max-h-[520px] w-full object-contain"
-                              />
-                            </div>
-                          )}
-
-                          {/* subtle bottom fade */}
-
-                          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-16 bg-gradient-to-t from-[#263b72]/[0.035] to-transparent" />
+                          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#263b72]/[0.08] to-transparent" />
                         </div>
                       </CarouselItem>
                     ))}

@@ -29,9 +29,9 @@ import {
   Siren,
   ArrowUpRight,
   ShieldCheck,
-  Stethoscope,
   ExternalLink,
   CheckCircle2,
+  Mail,
 } from "lucide-react";
 
 /* =========================================================
@@ -41,12 +41,21 @@ import {
 const HOSPITAL = {
   name: "Umar Emergency Clinic",
   subtitle: "& Diagnostic Centre",
+
   address:
     "Jangaliya Mor, Janta Cinema Road, Opposite Raymond Showroom, Gopalganj, Bihar",
-  shortAddress: "Jangaliya Mor, Janta Cinema Road, Gopalganj, Bihar",
+
+  shortAddress:
+    "Jangaliya Mor, Janta Cinema Road, Gopalganj, Bihar",
+
   phone: "+91 90068 84451",
   phoneHref: "tel:+919006884451",
+
   whatsapp: "+91 88737 34019",
+
+  email: "umaremergencyclinic@gmail.com",
+  emailHref:
+    "mailto:umaremergencyclinic@gmail.com?subject=Enquiry%20-%20Umar%20Emergency%20Clinic",
 };
 
 /* =========================================================
@@ -195,7 +204,7 @@ const Footer = () => {
       <section
         id="contact"
         aria-labelledby="location-heading"
-        className="relative isolate overflow-hidden bg-[#f8faff] py-14 sm:py-16 lg:py-20 xl:py-24"
+        className="relative isolate overflow-hidden bg-[#f8faff] py-14 sm:py-10 lg:py-12 xl:py-14"
       >
         {/* Background */}
 
@@ -323,9 +332,7 @@ const Footer = () => {
           ================================================= */}
 
           <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-5 lg:grid-cols-[0.68fr_1.32fr] lg:gap-6">
-            {/* ===============================================
-                LEFT
-            =============================================== */}
+            {/* LEFT */}
 
             <div className="flex flex-col gap-4">
               {/* Emergency Card */}
@@ -347,10 +354,8 @@ const Footer = () => {
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-[#5cb832] px-2.5 py-1.5 text-[8px] font-black uppercase tracking-wide text-white">
                       <span className="relative flex h-1.5 w-1.5">
                         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-60" />
-
                         <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white" />
                       </span>
-
                       24×7 Open
                     </span>
                   </div>
@@ -393,9 +398,7 @@ const Footer = () => {
                 </div>
               </div>
 
-              {/* =============================================
-                  CHOOSE ROUTE
-              ============================================= */}
+              {/* CHOOSE ROUTE */}
 
               <div className="rounded-[24px] border border-[#4066c9]/[0.08] bg-white p-4 shadow-[0_8px_30px_rgba(38,59,114,0.06)] sm:p-5">
                 <div className="flex items-center gap-2.5">
@@ -431,11 +434,7 @@ const Footer = () => {
                             : "border-[#4066c9]/[0.07] bg-[#f8faff] text-[#667085] hover:border-[#4066c9]/20 hover:bg-[#eef3fd]"
                         }`}
                       >
-                        <Icon
-                          size={19}
-                          aria-hidden="true"
-                        />
-
+                        <Icon size={19} aria-hidden="true" />
                         {mode.label}
                       </button>
                     );
@@ -449,16 +448,12 @@ const Footer = () => {
                   className="mt-3.5 flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-[#3154a5] text-[10px] font-black text-white shadow-[0_7px_18px_rgba(49,84,165,0.18)] transition-all hover:-translate-y-0.5 hover:bg-[#294b96] hover:no-underline"
                 >
                   <Navigation className="h-4 w-4" />
-
                   Start Navigation
-
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </div>
 
-              {/* =============================================
-                  HOURS
-              ============================================= */}
+              {/* HOURS */}
 
               <div className="rounded-[24px] border border-[#5cb832]/15 bg-[#f8fcf5] p-4 shadow-[0_8px_25px_rgba(92,184,50,0.05)] sm:p-5">
                 <div className="flex items-center gap-3">
@@ -493,9 +488,7 @@ const Footer = () => {
               </div>
             </div>
 
-            {/* ===============================================
-                GOOGLE MAP
-            =============================================== */}
+            {/* GOOGLE MAP */}
 
             <div className="relative min-h-[430px] overflow-hidden rounded-[26px] border-[4px] border-white bg-[#eef3fd] shadow-[0_20px_55px_rgba(38,59,114,0.14)] sm:min-h-[540px] lg:min-h-[680px]">
               <iframe
@@ -508,8 +501,6 @@ const Footer = () => {
                 referrerPolicy="no-referrer-when-downgrade"
                 className="absolute inset-0 h-full w-full"
               />
-
-              {/* Map Badge */}
 
               <div className="pointer-events-none absolute left-3 right-3 top-3 sm:left-4 sm:right-auto sm:top-4">
                 <div className="flex items-center gap-3 rounded-[15px] border border-white/80 bg-white/95 p-2.5 pr-4 shadow-[0_8px_25px_rgba(38,59,114,0.15)] backdrop-blur-xl">
@@ -528,8 +519,6 @@ const Footer = () => {
                   </div>
                 </div>
               </div>
-
-              {/* Map Navigation */}
 
               <a
                 href={getGoogleMapsUrl(travelMode)}
@@ -550,19 +539,13 @@ const Footer = () => {
       ===================================================== */}
 
       <footer className="relative overflow-hidden bg-[#213b78] text-white">
-        {/* Background Gradient */}
-
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#263b72] via-[#294b96] to-[#1d3978]" />
-
-        {/* Glow */}
 
         <div className="pointer-events-none absolute -left-40 -top-40 h-[400px] w-[400px] rounded-full bg-[#4066c9]/20 blur-[100px]" />
 
         <div className="pointer-events-none absolute -bottom-48 right-0 h-[400px] w-[400px] rounded-full bg-[#77ce49]/10 blur-[100px]" />
 
-        {/* ===================================================
-            EMERGENCY STRIP
-        =================================================== */}
+        {/* EMERGENCY STRIP */}
 
         <div className="relative border-b border-white/[0.08]">
           <div className="container mx-auto px-3 sm:px-6 lg:px-8">
@@ -611,20 +594,14 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* ===================================================
-            MAIN FOOTER
-        =================================================== */}
+        {/* MAIN FOOTER */}
 
         <div className="container relative mx-auto px-3 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
-          <div className="grid grid-cols-1 gap-9 sm:grid-cols-2 lg:grid-cols-[1.35fr_.8fr_1fr_1fr] lg:gap-8">
-            {/* ===============================================
-                BRAND
-            =============================================== */}
+          <div className="grid grid-cols-1 gap-9 sm:grid-cols-2 lg:grid-cols-[1.35fr_.8fr_1fr_1.2fr] lg:gap-8">
+            {/* BRAND */}
 
             <div>
               <div className="flex items-center gap-3">
-                {/* Logo */}
-
                 <div className="relative shrink-0">
                   <div className="absolute -inset-1 rounded-full bg-gradient-to-br from-[#4066c9] via-[#77ce49] to-white/30 opacity-50 blur-sm" />
 
@@ -654,8 +631,6 @@ const Footer = () => {
                 services.
               </p>
 
-              {/* Trust */}
-
               <div className="mt-4 flex flex-wrap gap-2">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.06] px-2.5 py-1.5 text-[7px] font-black text-white/80">
                   <ShieldCheck className="h-3 w-3 text-[#b9ef9c]" />
@@ -667,8 +642,6 @@ const Footer = () => {
                   24×7 Emergency
                 </span>
               </div>
-
-              {/* Social */}
 
               <div className="mt-5 flex gap-2">
                 <a
@@ -700,9 +673,7 @@ const Footer = () => {
               </div>
             </div>
 
-            {/* ===============================================
-                QUICK LINKS
-            =============================================== */}
+            {/* QUICK LINKS */}
 
             <div>
               <h3 className="text-[12px] font-black text-white">
@@ -720,7 +691,6 @@ const Footer = () => {
                       className="group flex items-center gap-2 text-[10px] font-semibold text-white/60 transition-colors hover:text-white"
                     >
                       <span className="h-1 w-1 rounded-full bg-[#5cb832] transition-all group-hover:w-2" />
-
                       {link.name}
                     </button>
                   </li>
@@ -728,9 +698,7 @@ const Footer = () => {
               </ul>
             </div>
 
-            {/* ===============================================
-                SERVICES
-            =============================================== */}
+            {/* SERVICES */}
 
             <div>
               <h3 className="text-[12px] font-black text-white">
@@ -746,7 +714,6 @@ const Footer = () => {
                     className="flex items-center gap-2 text-[10px] font-semibold text-white/60"
                   >
                     <CheckCircle2 className="h-3 w-3 shrink-0 text-[#5cb832]" />
-
                     {service}
                   </li>
                 ))}
@@ -767,9 +734,7 @@ const Footer = () => {
               </div>
             </div>
 
-            {/* ===============================================
-                CONTACT
-            =============================================== */}
+            {/* CONTACT */}
 
             <div>
               <h3 className="text-[12px] font-black text-white">
@@ -779,14 +744,14 @@ const Footer = () => {
               <div className="mt-2 h-[2px] w-8 rounded-full bg-[#5cb832]" />
 
               <div className="mt-5 space-y-4">
-                {/* Phone */}
+                {/* PHONE */}
 
                 <a
                   href={HOSPITAL.phoneHref}
                   className="group flex items-start gap-2.5 hover:no-underline"
                 >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-white/[0.07]">
-                    <Phone className="h-3.5 w-3.5 text-[#b9ef9c]" />
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-white/[0.07] transition-all group-hover:bg-[#e5352a]">
+                    <Phone className="h-3.5 w-3.5 text-[#b9ef9c] transition-colors group-hover:text-white" />
                   </span>
 
                   <div>
@@ -800,7 +765,7 @@ const Footer = () => {
                   </div>
                 </a>
 
-                {/* WhatsApp */}
+                {/* WHATSAPP */}
 
                 <a
                   href={WHATSAPP_LINK}
@@ -808,8 +773,8 @@ const Footer = () => {
                   rel="noopener noreferrer"
                   className="group flex items-start gap-2.5 hover:no-underline"
                 >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-[#5cb832]/15">
-                    <FaWhatsapp className="text-[15px] text-[#b9ef9c]" />
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-[#5cb832]/15 transition-all group-hover:bg-[#5cb832]">
+                    <FaWhatsapp className="text-[15px] text-[#b9ef9c] transition-colors group-hover:text-white" />
                   </span>
 
                   <div>
@@ -823,7 +788,28 @@ const Footer = () => {
                   </div>
                 </a>
 
-                {/* Address */}
+                {/* EMAIL */}
+
+                <a
+                  href={HOSPITAL.emailHref}
+                  className="group flex items-start gap-2.5 hover:no-underline"
+                >
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-[#4066c9]/20 transition-all duration-300 group-hover:bg-[#4066c9]">
+                    <Mail className="h-3.5 w-3.5 text-[#b9d1ff] transition-colors group-hover:text-white" />
+                  </span>
+
+                  <div className="min-w-0">
+                    <p className="text-[7px] font-black uppercase tracking-wide text-white/40">
+                      Email Us
+                    </p>
+
+                    <p className="mt-1 break-all text-[9px] font-bold leading-relaxed text-white/80 transition-colors group-hover:text-white sm:text-[10px]">
+                      {HOSPITAL.email}
+                    </p>
+                  </div>
+                </a>
+
+                {/* ADDRESS */}
 
                 <div className="flex items-start gap-2.5">
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] bg-white/[0.07]">
@@ -835,13 +821,13 @@ const Footer = () => {
                       Visit Us
                     </p>
 
-                    <p className="mt-1 max-w-[200px] text-[9px] font-semibold leading-[1.65] text-white/70">
+                    <p className="mt-1 max-w-[220px] text-[9px] font-semibold leading-[1.65] text-white/70">
                       {HOSPITAL.shortAddress}
                     </p>
                   </div>
                 </div>
 
-                {/* Directions */}
+                {/* DIRECTIONS */}
 
                 <a
                   href={getGoogleMapsUrl("driving")}
@@ -850,7 +836,6 @@ const Footer = () => {
                   className="inline-flex items-center gap-1.5 text-[9px] font-black text-[#b9ef9c] transition-colors hover:text-white hover:no-underline"
                 >
                   Get Directions
-
                   <ExternalLink className="h-3 w-3" />
                 </a>
               </div>
@@ -874,7 +859,7 @@ const Footer = () => {
                 <p className="text-[8px] font-medium text-white/40 sm:text-[9px]">
                   Developed by{" "}
                   <a
-                    href="https://www.softwebtechsolution.com/"
+                    href="https://www.softwebtechsolution.in/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="font-bold text-[#b9ef9c] transition-colors hover:text-white hover:no-underline"

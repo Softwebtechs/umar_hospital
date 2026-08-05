@@ -1,5 +1,5 @@
 /* eslint-disable jsx-a11y/alt-text */
-import { Document, Page, View, Text, Image, StyleSheet, Svg, Circle, Ellipse, Line, Path, G } from "@react-pdf/renderer";
+import { Document, Page, View, Text, Image, StyleSheet } from "@react-pdf/renderer";
 import type { Certificate } from "@/db/schema";
 import { clinic, certificateSerial } from "@/lib/clinic";
 
@@ -234,51 +234,11 @@ const styles = StyleSheet.create({
   footerSub: { color: "#a8e37f", fontSize: 6.2, textAlign: "center", marginTop: 1.5 },
 });
 
-function IsoBadge() {
+function IsoBadge({ dataUrl }: { dataUrl: string }) {
   if (!clinic.iso.enabled) return <View style={styles.isoWrap} />;
-  const CX = 100, CY = 100;
-  const ISO_BLUE = "#1060b8";
   return (
     <View style={styles.isoWrap}>
-      <Svg viewBox="0 0 200 200" width={56} height={56}>
-        {/* White backing */}
-        <Circle cx={CX} cy={CY} r={99} fill="white" />
-        {/* Blue fill */}
-        <Circle cx={CX} cy={CY} r={95} fill={ISO_BLUE} />
-        {/* Outer white stroke */}
-        <Circle cx={CX} cy={CY} r={94} fill="none" stroke="white" strokeWidth={3} />
-        {/* Inner white ring */}
-        <Circle cx={CX} cy={CY} r={71} fill="none" stroke="white" strokeWidth={2.5} />
-
-        {/* Globe — outer circle */}
-        <Circle cx={CX} cy={88} r={33} fill="none" stroke="white" strokeWidth={1.8} />
-        {/* Globe — equator */}
-        <Line x1={CX - 33} y1={88} x2={CX + 33} y2={88} stroke="white" strokeWidth={1.4} />
-        {/* Globe — vertical meridian */}
-        <Line x1={CX} y1={55} x2={CX} y2={121} stroke="white" strokeWidth={1.4} />
-        {/* Globe — latitude belt (middle ellipse) */}
-        <Ellipse cx={CX} cy={88} rx={33} ry={13} fill="none" stroke="white" strokeWidth={1.4} />
-        {/* Globe — upper latitude */}
-        <Line x1={CX - 26} y1={70} x2={CX + 26} y2={70} stroke="white" strokeWidth={0.9} />
-        {/* Globe — lower latitude */}
-        <Line x1={CX - 26} y1={106} x2={CX + 26} y2={106} stroke="white" strokeWidth={0.9} />
-
-        {/* CERTIFIED — top arc area */}
-        <Text x={CX} y={24} textAnchor="middle" fill="white" fontSize={13.5}
-          fontFamily="Helvetica-Bold" letterSpacing={2.2}>CERTIFIED</Text>
-
-        {/* ISO — large */}
-        <Text x={CX} y={122} textAnchor="middle" fill="white" fontSize={46}
-          fontFamily="Helvetica-Bold">ISO</Text>
-
-        {/* 9001:2015 */}
-        <Text x={CX} y={140} textAnchor="middle" fill="white" fontSize={14.5}
-          fontFamily="Helvetica-Bold">9001:2015</Text>
-
-        {/* COMPANY — bottom arc area */}
-        <Text x={CX} y={182} textAnchor="middle" fill="white" fontSize={13.5}
-          fontFamily="Helvetica-Bold" letterSpacing={2.2}>COMPANY</Text>
-      </Svg>
+      <Image src={dataUrl} style={{ width: 56, height: 56 }} />
     </View>
   );
 }
@@ -339,12 +299,14 @@ export function CertificatePDF({
   logoDataUrl,
   stampClinicDataUrl,
   signatureDataUrl,
+  isoBadgeDataUrl,
 }: {
   certificate: Certificate;
   qrDataUrl: string;
   logoDataUrl: string;
   stampClinicDataUrl: string;
   signatureDataUrl: string;
+  isoBadgeDataUrl: string;
 }) {
   const med = certificate.medicalExam;
   const lab = certificate.labExam;
@@ -373,7 +335,7 @@ export function CertificatePDF({
                 {clinic.phone}  |  {clinic.whatsapp}  |  {clinic.email}
               </Text>
             </View>
-            <IsoBadge />
+            <IsoBadge dataUrl={isoBadgeDataUrl} />
           </View>
 
           {/* ── CANDIDATE INFORMATION ── */}

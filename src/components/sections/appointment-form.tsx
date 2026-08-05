@@ -165,7 +165,7 @@ const AppointmentForm = () => {
     <section
       id="appointment"
       aria-labelledby="appointment-heading"
-      className="relative isolate overflow-hidden bg-[#f7f9ff] py-14 sm:py-16 lg:py-20 xl:py-24"
+      className="relative isolate overflow-hidden bg-[#f7f9ff] py-14 sm:py-10 lg:py-12 xl:py-14"
     >
       {/* =====================================================
           BACKGROUND

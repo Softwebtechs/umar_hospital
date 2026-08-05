@@ -76,7 +76,7 @@ const StatisticsBar = () => {
   return (
     <section
       aria-label="Emergency and critical care facilities"
-      className="relative isolate w-full overflow-hidden bg-[#263b72] py-14 sm:py-16 lg:py-20"
+      className="relative isolate w-full overflow-hidden bg-[#263b72] py-10 sm:py-12 lg:py-14"
     >
       {/* =====================================================
           BACKGROUND
