@@ -63,7 +63,7 @@ export type CertificateFormData = {
 export const examiningDoctors = [
   { value: "Dr. R. Alam (General Physician, B.A.M.S., EMT)", label: "Dr. R. Alam — General Physician" },
   { value: "Dr. R. N. Mishra (Physician & Surgeon, B.A.M.S.)", label: "Dr. R. N. Mishra — Physician & Surgeon" },
-  { value: "Dr. Shashi Raman (General Physician)", label: "Dr. Shashi Raman — General Physician" },
+  { value: "Dr. Shashi Raman (General Physician & Critical Care, MBBS, MD, CU)", label: "Dr. Shashi Raman — General Physician & Critical Care" },
 ];
 
 export const defaultMedicalExam: MedicalExam = {
